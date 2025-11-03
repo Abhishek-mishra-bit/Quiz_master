@@ -1,0 +1,30 @@
+{
+  "name": "quiz_master",
+  "version": "1.0.0",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "nodemon start app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seeders/seed.js"
+  },
+  "keywords": [
+    "quiz",
+    "game",
+    "express",
+    "mysql"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Quiz Master - A snarky console-based quiz game",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.6.0",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Test Your Knowledge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="quiz-header">
+                <h1 class="title">🎮 Quiz Master</h1>
+                <p class="subtitle">A snarky, self-aware quiz game that tests your knowledge</p>
+            </div>
+            
+            <div class="card">
+                <h2>Ready to prove yourself?</h2>
+                <p class="intro-text">I'm your Quiz Master, and I'm here to test whether you actually know anything or just pretend to on the internet.</p>
+                
+                <form id="setupForm">
+                    <div class="form-group">
+                        <label for="playerName">What should I call you?</label>
+                        <input type="text" id="playerName" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Pick your poison (Category):</label>
+                        <select id="category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Fun Facts">Fun Facts</option>
+                            <option value="Geography">Geography</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="difficulty">How brave are you? (Difficulty):</label>
+                        <select id="difficulty" required>
+                            <option value="">-- Select Difficulty --</option>
+                            <option value="Easy">Easy (For beginners)</option>
+                            <option value="Medium">Medium (Getting serious)</option>
+                            <option value="Hard">Hard (Only for the brave)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Let's Go! 🚀</button>
+                </form>
+            </div>
+            
+            <div class="card mt-2">
+                <h3>📊 Leaderboard</h3>
+                <div id="leaderboardContainer">
+                    <p class="loading">Loading top players...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-header">
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="label">Player:</span>
+                        <span id="playerNameDisplay" class="value"></span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Score:</span>
+                        <span id="scoreDisplay" class="value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Question:</span>
+                        <span id="questionCounter" class="value">0/10</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div id="questionContainer">
+                    <div class="question-header">
+                        <span class="badge" id="categoryBadge"></span>
+                        <span class="badge" id="difficultyBadge"></span>
+                    </div>
+                    <h2 id="questionText" class="question-text"></h2>
+                    <div id="optionsContainer" class="options-container"></div>
+                </div>
+                
+                <div id="feedbackContainer" class="feedback-container hidden">
+                    <div class="feedback-content">
+                        <div id="feedbackIcon" class="feedback-icon"></div>
+                        <p id="feedbackComment" class="feedback-comment"></p>
+                        <p id="feedbackPoints" class="feedback-points"></p>
+                        <p id="correctAnswerDisplay" class="correct-answer"></p>
+                    </div>
+                    <button id="nextButton" class="btn btn-primary">Next Question →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="quiz-header">
+                <h1 class="title">🏆 Game Over!</h1>
+            </div>
+            
+            <div class="card results-card">
+                <div id="rankBadge" class="rank-badge"></div>
+                <h2 id="rankMessage" class="rank-message"></h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="finalScore">0</div>
+                        <div class="stat-label">Final Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="correctCount">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="accuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button id="playAgainButton" class="btn btn-primary">Play Again 🔄</button>
+                    <button id="viewLeaderboardButton" class="btn btn-secondary">View Leaderboard 📊</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
